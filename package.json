@@ -1,0 +1,9 @@
+{
+  "name": "cloud-local-ai-chat",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A self-hosted chat app for cloud and local OpenAI-compatible AI models.",
+  "scripts": { "start": "node server.mjs" },
+  "engines": { "node": ">=20" }
+}

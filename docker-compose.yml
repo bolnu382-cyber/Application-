@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      CLOUD_BASE_URL: ${CLOUD_BASE_URL:-https://api.openai.com/v1}
+      CLOUD_API_KEY: ${CLOUD_API_KEY:-}
+      CLOUD_MODELS: ${CLOUD_MODELS:-gpt-4o-mini}
+      LOCAL_BASE_URL: ${LOCAL_BASE_URL:-http://ollama:11434/v1}
+      LOCAL_API_KEY: ${LOCAL_API_KEY:-}
+      LOCAL_MODELS: ${LOCAL_MODELS:-llama3.2}
+      MAX_MESSAGE_CHARS: ${MAX_MESSAGE_CHARS:-12000}
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama-data:/root/.ollama
+
+volumes:
+  ollama-data:
